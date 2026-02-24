@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>239 Mod Catalog — ATMVB Guide</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/pages/mods.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-icon">VB</span>
+      ATMVB Guide
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="mods.html" class="nav-link active">Mods</a>
+      <a href="progression.html" class="nav-link">Progression</a>
+      <a href="power.html" class="nav-link">Power</a>
+      <a href="resources.html" class="nav-link">Resources</a>
+      <a href="endgame.html" class="nav-link">Endgame</a>
+      <a href="tips.html" class="nav-link">Tips</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-overlay"></div>
+</nav>
+
+<main class="page-content">
+  <div class="container">
+
+    <div class="page-hero">
+      <h1>239 Mod Catalog</h1>
+      <p class="subtitle">Every mod in All the Mods: Volcano Block &mdash; searchable and categorized</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="mod-search" class="search-input" placeholder="Search mods by name, category, or keyword...">
+    </div>
+
+    <!-- Filter Pills -->
+    <div id="filter-bar" class="filter-bar"></div>
+
+    <!-- Count -->
+    <p id="result-count" class="result-count"></p>
+
+    <!-- Mod Grid -->
+    <div id="mod-grid" class="mod-grid"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ATMVB Infographic &mdash; Data extracted from modpack jar files</p>
+  </div>
+</footer>
+
+<script src="js/navigation.js"></script>
+<script src="js/mods-data.js"></script>
+<script src="js/mods-filter.js"></script>
+
+</body>
+</html>

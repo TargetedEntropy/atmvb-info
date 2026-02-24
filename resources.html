@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Min-Max — ATMVB Guide</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/pages/resources.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-icon">VB</span>
+      ATMVB Guide
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="mods.html" class="nav-link">Mods</a>
+      <a href="progression.html" class="nav-link">Progression</a>
+      <a href="power.html" class="nav-link">Power</a>
+      <a href="resources.html" class="nav-link active">Resources</a>
+      <a href="endgame.html" class="nav-link">Endgame</a>
+      <a href="tips.html" class="nav-link">Tips</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-overlay"></div>
+</nav>
+
+<main class="page-content">
+  <div class="container">
+
+    <div class="page-hero">
+      <h1>Resource Generation Min-Max</h1>
+      <p class="subtitle">Sieve drop tables, crucible optimization, farming comparisons, and ore multiplication</p>
+    </div>
+
+    <!-- Sieve Table -->
+    <section class="section">
+      <h2>Ex Nihilo Custom Sieve Recipes</h2>
+      <p class="text-muted mb-4">All custom sieve recipes added by the modpack. Color-coded by mesh tier. Data from <code>ex_nihilo.js</code>.</p>
+
+      <div class="mesh-legend">
+        <div class="mesh-legend-item"><span class="mesh-dot flint"></span> Flint</div>
+        <div class="mesh-legend-item"><span class="mesh-dot iron"></span> Iron</div>
+        <div class="mesh-legend-item"><span class="mesh-dot diamond"></span> Diamond</div>
+        <div class="mesh-legend-item"><span class="mesh-dot emerald"></span> Emerald</div>
+        <div class="mesh-legend-item"><span class="mesh-dot netherite"></span> Netherite</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table sieve-table">
+          <thead>
+            <tr>
+              <th>Mesh</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Chance</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Overworld -->
+            <tr data-mesh="diamond"><td><span class="mesh-dot diamond"></span>Diamond</td><td>Sand</td><td>Uraninite (Raw)</td><td class="font-mono">20%</td><td>Powah nuclear fuel</td></tr>
+            <tr data-mesh="diamond"><td><span class="mesh-dot diamond"></span>Diamond</td><td>Sand</td><td>Prosperity Shard</td><td class="font-mono">20%</td><td>Mystical Agriculture seeds</td></tr>
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Sand (waterlogged)</td><td>Ink Sac</td><td class="font-mono">25%</td><td>Dye crafting</td></tr>
+            <tr data-mesh="emerald"><td><span class="mesh-dot emerald"></span>Emerald</td><td>Dirt (waterlogged)</td><td>Menril Berries</td><td class="font-mono">5%</td><td>Integrated Dynamics</td></tr>
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Dirt</td><td>Flashpine Pod</td><td class="font-mono">8%</td><td>Ars Elemental</td></tr>
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Gravel</td><td>Apatite</td><td class="font-mono">10%</td><td>Thermal fertilizer</td></tr>
+
+            <!-- Basalt -->
+            <tr data-mesh="netherite"><td><span class="mesh-dot netherite"></span>Netherite</td><td>Basalt</td><td>Sky Dust</td><td class="font-mono">20%</td><td>AE2 presses</td></tr>
+            <tr data-mesh="netherite"><td><span class="mesh-dot netherite"></span>Netherite</td><td>Basalt</td><td>Amethyst Shard</td><td class="font-mono">20%</td><td>Spyglass, tinted glass</td></tr>
+
+            <!-- Leaves -->
+            <tr data-mesh="flint"><td><span class="mesh-dot flint"></span>Flint</td><td>Leaves</td><td>Menril Sapling</td><td class="font-mono">20%</td><td>Integrated Dynamics wood</td></tr>
+            <tr data-mesh="flint"><td><span class="mesh-dot flint"></span>Flint</td><td>Leaves</td><td>Rubber Sapling</td><td class="font-mono">20%</td><td>IC2 rubber</td></tr>
+            <tr data-mesh="flint"><td><span class="mesh-dot flint"></span>Flint</td><td>Leaves</td><td>Archwood Saplings (4 colors)</td><td class="font-mono">20%</td><td>Ars Nouveau source</td></tr>
+            <tr data-mesh="flint"><td><span class="mesh-dot flint"></span>Flint</td><td>Leaves</td><td>Hexerei Saplings (3 types)</td><td class="font-mono">20%</td><td>Mahogany, willow, witch hazel</td></tr>
+
+            <!-- Nether -->
+            <tr data-mesh="netherite"><td><span class="mesh-dot netherite"></span>Netherite</td><td>Crushed Netherrack</td><td>Inferium Essence</td><td class="font-mono">30%</td><td>Mystical Agriculture base</td></tr>
+            <tr data-mesh="diamond"><td><span class="mesh-dot diamond"></span>Diamond</td><td>Crushed Netherrack</td><td>Rose Quartz</td><td class="font-mono">15%</td><td>Create components</td></tr>
+            <tr data-mesh="netherite"><td><span class="mesh-dot netherite"></span>Netherite</td><td>Crushed Netherrack</td><td>Certus Quartz</td><td class="font-mono">15%</td><td>AE2 essential</td></tr>
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Crushed Netherrack</td><td>Quartz</td><td class="font-mono">20%</td><td>Vanilla quartz</td></tr>
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Soul Sand</td><td>Soulium Dust</td><td class="font-mono">15%</td><td>Mystical Ag soulium</td></tr>
+
+            <!-- End -->
+            <tr data-mesh="diamond"><td><span class="mesh-dot diamond"></span>Diamond</td><td>Crushed End Stone</td><td>Chorus Flower</td><td class="font-mono">10%</td><td>End farming</td></tr>
+
+            <!-- Calcite -->
+            <tr data-mesh="iron"><td><span class="mesh-dot iron"></span>Iron</td><td>Crushed Calcite</td><td>Xychorium Gems (5 colors)</td><td class="font-mono">50%</td><td>XyCraft materials</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Compressed Hammering -->
+    <section class="section">
+      <h2>Compressed Block Throughput</h2>
+      <p class="text-muted mb-6">Hammer compressed blocks for a <strong>9&times; multiplier</strong> on output. Essential for scaling resource production.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Input (1x Compressed)</th><th>Output</th><th>Count</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1x Compressed Cobblestone</td><td>1x Compressed Gravel</td><td class="font-mono">1</td></tr>
+            <tr><td>1x Compressed Gravel</td><td>1x Compressed Sand</td><td class="font-mono">1</td></tr>
+            <tr><td>1x Compressed Sand</td><td>Dust</td><td class="font-mono text-lava"><strong>9</strong></td></tr>
+            <tr><td>1x Compressed Netherrack</td><td>Crushed Netherrack</td><td class="font-mono text-lava"><strong>9</strong></td></tr>
+            <tr><td>1x Compressed End Stone</td><td>Crushed End Stone</td><td class="font-mono text-lava"><strong>9</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-tip mt-8">
+        <div class="callout-title">Crushing Alternatives</div>
+        <p>Sand, netherrack, and end stone can also be crushed in: <strong>Mekanism Crusher</strong>, <strong>Thermal Pulverizer</strong>, <strong>IE Crusher</strong>, or <strong>Integrated Dynamics Squeezer</strong>. All produce the same Ex Nihilo crushed materials.</p>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Crucible Heat Sources -->
+    <section class="section">
+      <h2>Crucible Heat Sources</h2>
+      <p class="text-muted mb-6">Custom heat values for Ex Nihilo crucibles. Higher heat = faster melting.</p>
+
+      <div id="chart-heat"></div>
+
+      <div class="table-wrap mt-8">
+        <table class="data-table">
+          <thead>
+            <tr><th>Block</th><th>Heat Value</th><th>Source Mod</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mekanism Superheating Element</td><td class="font-mono text-lava"><strong>60</strong></td><td>Mekanism</td></tr>
+            <tr><td>Uranium Block</td><td class="font-mono">20</td><td>All The Ores</td></tr>
+            <tr><td>Blaze Block</td><td class="font-mono">8</td><td>Botania</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Farming Comparisons -->
+    <section class="section">
+      <h2>Mystical Agriculture Automation</h2>
+      <p class="text-muted mb-6">Two main options for automating Mystical Agriculture seeds. Growth time depends on seed tier.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h4>Botany Pots</h4>
+          <p class="font-mono text-lava mb-4">1200 + (600 &times; tier) ticks</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Tier</th><th>Ticks</th><th>Seconds</th></tr></thead>
+              <tbody>
+                <tr><td>1 (Inferium)</td><td class="font-mono">1,800</td><td>90s</td></tr>
+                <tr><td>2 (Prudentium)</td><td class="font-mono">2,400</td><td>120s</td></tr>
+                <tr><td>3 (Tertium)</td><td class="font-mono">3,000</td><td>150s</td></tr>
+                <tr><td>4 (Imperium)</td><td class="font-mono">3,600</td><td>180s</td></tr>
+                <tr><td>5 (Supremium)</td><td class="font-mono">4,200</td><td>210s</td></tr>
+                <tr><td>6 (Insanium)</td><td class="font-mono">4,800</td><td>240s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-muted mt-4">Simple setup. No power needed. Good for mass-parallel production.</p>
+        </div>
+
+        <div class="card">
+          <h4>IE Cloche</h4>
+          <p class="font-mono text-lava mb-4">250 + (750 &times; tier) ticks</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Tier</th><th>Ticks</th><th>Seconds</th></tr></thead>
+              <tbody>
+                <tr><td>1 (Inferium)</td><td class="font-mono">1,000</td><td>50s</td></tr>
+                <tr><td>2 (Prudentium)</td><td class="font-mono">1,750</td><td>87.5s</td></tr>
+                <tr><td>3 (Tertium)</td><td class="font-mono">2,500</td><td>125s</td></tr>
+                <tr><td>4 (Imperium)</td><td class="font-mono">3,250</td><td>162.5s</td></tr>
+                <tr><td>5 (Supremium)</td><td class="font-mono">4,000</td><td>200s</td></tr>
+                <tr><td>6 (Insanium)</td><td class="font-mono">4,750</td><td>237.5s</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-muted mt-4">Faster for low tiers. Requires power. Single plant per cloche.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info mt-8">
+        <div class="callout-title">Comparison</div>
+        <p>Cloche is <strong>44% faster at tier 1</strong> (1000 vs 1800 ticks) but only <strong>1% faster at tier 6</strong> (4750 vs 4800 ticks). For high-tier seeds, Botany Pots are simpler and nearly as fast. For inferium farming, Cloches are significantly better.</p>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Mekanism 5x Ore Processing -->
+    <section class="section">
+      <h2>Mekanism 5x Ore Processing</h2>
+      <p class="text-muted mb-6">The full ore multiplication chain. Each ore becomes 5 ingots.</p>
+
+      <div class="processing-flow">
+        <div class="flow-step">Ore<span class="flow-step-label">Raw</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Slurry<span class="flow-step-label">Dissolution</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Clean Slurry<span class="flow-step-label">Washer</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Crystal<span class="flow-step-label">Crystallizer</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Shard<span class="flow-step-label">Injection</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Clump<span class="flow-step-label">Purification</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Dirty Dust<span class="flow-step-label">Crusher</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">Dust<span class="flow-step-label">Enrichment</span></div>
+        <span class="flow-connector">&rarr;</span>
+        <div class="flow-step">5x Ingot<span class="flow-step-label">Smelter</span></div>
+      </div>
+
+      <div class="callout callout-tip mt-8">
+        <div class="callout-title">Tip</div>
+        <p>In a skyblock, ores come from sieving, not mining. The 5x chain is most valuable for rare ores where each piece of raw ore counts. For common resources, Mystical Agriculture seeds may be more efficient.</p>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Fluid Transformations -->
+    <section class="section">
+      <h2>Special Transformations</h2>
+      <p class="text-muted mb-6">Fluid and item transformations from Ex Nihilo and other sources.</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h4>Witch Water Transformation</h4>
+          <p class="text-sm text-muted mb-4">Drop items into Ex Nihilo witch water:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Input</th><th>Output</th></tr></thead>
+              <tbody>
+                <tr><td>Soulium Dust</td><td class="text-lava">Soulstone</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Hammer Special: Logs</h4>
+          <p class="text-sm text-muted mb-4">Hammering logs produces sawdust:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Input</th><th>Output</th></tr></thead>
+              <tbody>
+                <tr><td>Any Log</td><td>Thermal Sawdust</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-muted mt-4">Useful for Thermal Series recipes requiring sawdust.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ATMVB Infographic &mdash; Resource data from <code>ex_nihilo.js</code> and modpack configs</p>
+  </div>
+</footer>
+
+<script src="js/navigation.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  renderBarChart('chart-heat', [
+    { label: 'Superheating Element', value: 60 },
+    { label: 'Uranium Block',        value: 20, cssClass: 'green' },
+    { label: 'Blaze Block',          value: 8, cssClass: 'alt' }
+  ], { suffix: ' heat', maxValue: 60 });
+</script>
+
+</body>
+</html>

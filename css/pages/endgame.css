@@ -1,0 +1,148 @@
+/* ============================================
+   ATMVB Infographic — Endgame Page
+   ============================================ */
+
+.star-grid-container {
+  text-align: center;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: var(--space-4);
+}
+
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--space-6);
+}
+
+.component-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.component-card-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.component-card-header:hover {
+  background: var(--color-bg-hover);
+}
+.component-name {
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+.component-method {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-bg-raised);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.component-body {
+  padding: 0 var(--space-5) var(--space-5);
+  display: none;
+}
+.component-body.open {
+  display: block;
+  padding-top: var(--space-4);
+}
+.component-body h5 {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: var(--space-4) 0 var(--space-2);
+}
+.component-body h5:first-child {
+  margin-top: 0;
+}
+
+.ingredient-list {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+.ingredient-list li {
+  padding-left: var(--space-4);
+  position: relative;
+}
+.ingredient-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-lava);
+}
+
+/* Grid legend */
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.legend-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* Alloy comparison */
+.alloy-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .component-grid {
+    grid-template-columns: 1fr;
+  }
+  .alloy-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Nether star math */
+.math-block {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius);
+  padding: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 2;
+}
+.math-result {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-ember);
+  margin-top: var(--space-2);
+}
+
+/* Toggle arrow */
+.toggle-arrow {
+  transition: transform var(--transition-fast);
+  color: var(--color-lava);
+  font-size: var(--text-lg);
+}
+.toggle-arrow.open {
+  transform: rotate(90deg);
+}

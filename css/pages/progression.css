@@ -1,0 +1,99 @@
+/* ============================================
+   ATMVB Infographic — Progression Page
+   ============================================ */
+
+.progression-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Vertical line */
+.progression-timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-surface);
+}
+
+.stage-block {
+  position: relative;
+  padding-left: 64px;
+  padding-bottom: var(--space-12);
+}
+.stage-block:last-child {
+  padding-bottom: 0;
+}
+
+/* Stage dot */
+.stage-dot {
+  position: absolute;
+  left: 12px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid;
+  background: var(--color-bg);
+  z-index: 1;
+}
+.stage-1 .stage-dot { border-color: var(--color-stage-1); }
+.stage-2 .stage-dot { border-color: var(--color-stage-2); }
+.stage-3 .stage-dot { border-color: var(--color-stage-3); }
+.stage-4 .stage-dot { border-color: var(--color-stage-4); }
+.stage-5 .stage-dot { border-color: var(--color-stage-5); }
+
+.stage-title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.milestone-list {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.milestone {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius);
+  padding: var(--space-4);
+}
+.milestone-name {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+.milestone-detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Recipe inline */
+.recipe-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+.recipe-arrow {
+  color: var(--color-lava);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+.recipe-result {
+  font-weight: 600;
+  color: var(--color-ember);
+}
+
+@media (max-width: 600px) {
+  .progression-timeline::before { left: 16px; }
+  .stage-block { padding-left: 48px; }
+  .stage-dot { left: 4px; width: 22px; height: 22px; }
+}

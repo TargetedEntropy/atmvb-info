@@ -1,0 +1,61 @@
+/* ============================================
+   ATMVB Infographic — Resources Page
+   ============================================ */
+
+.sieve-table td:nth-child(2) {
+  font-weight: 600;
+}
+
+/* Mesh color coding for table rows */
+.sieve-table tr[data-mesh="string"] td:first-child { border-left: 3px solid var(--mesh-string); }
+.sieve-table tr[data-mesh="flint"] td:first-child { border-left: 3px solid var(--mesh-flint); }
+.sieve-table tr[data-mesh="iron"] td:first-child { border-left: 3px solid var(--mesh-iron); }
+.sieve-table tr[data-mesh="diamond"] td:first-child { border-left: 3px solid var(--mesh-diamond); }
+.sieve-table tr[data-mesh="emerald"] td:first-child { border-left: 3px solid var(--mesh-emerald); }
+.sieve-table tr[data-mesh="netherite"] td:first-child { border-left: 3px solid var(--mesh-netherite); }
+
+.mesh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  justify-content: center;
+}
+.mesh-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.processing-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius);
+}
+.flow-step {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  text-align: center;
+  min-width: 80px;
+}
+.flow-step-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  display: block;
+  margin-top: 2px;
+}
+.flow-connector {
+  color: var(--color-lava);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}

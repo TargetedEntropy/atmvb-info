@@ -1,0 +1,99 @@
+/* ============================================
+   ATMVB Infographic — Design Tokens
+   ============================================ */
+:root {
+  /* ── Colors ── */
+  --color-bg:           #0a0a0c;
+  --color-bg-raised:    #131317;
+  --color-bg-card:      #1a1a22;
+  --color-bg-hover:     #222230;
+  --color-surface:      #252530;
+
+  --color-text:         #e8e6e3;
+  --color-text-muted:   #9a9a9a;
+  --color-text-dim:     #666;
+
+  --color-lava:         #ff6b35;
+  --color-lava-dark:    #cc4400;
+  --color-lava-glow:    #ff8c42;
+  --color-ember:        #ffd700;
+  --color-ember-dim:    #b8960f;
+  --color-magma:        #e63946;
+  --color-obsidian:     #2a1a3a;
+
+  --color-link:         #ff8c42;
+  --color-link-hover:   #ffd700;
+
+  /* Stage colors */
+  --color-stage-1:      #4ecdc4;
+  --color-stage-2:      #45b7d1;
+  --color-stage-3:      #f7dc6f;
+  --color-stage-4:      #e74c3c;
+  --color-stage-5:      #9b59b6;
+
+  /* Category colors */
+  --cat-technology:     #3498db;
+  --cat-magic:          #9b59b6;
+  --cat-storage:        #e67e22;
+  --cat-automation:     #2ecc71;
+  --cat-building:       #1abc9c;
+  --cat-utility:        #95a5a6;
+  --cat-combat:         #e74c3c;
+  --cat-qol:            #f39c12;
+  --cat-library:        #7f8c8d;
+  --cat-performance:    #27ae60;
+  --cat-world:          #16a085;
+  --cat-pack-framework: #d35400;
+
+  /* Mesh colors */
+  --mesh-string:        #f5f5dc;
+  --mesh-flint:         #808080;
+  --mesh-iron:          #c0c0c0;
+  --mesh-diamond:       #00d4ff;
+  --mesh-emerald:       #50c878;
+  --mesh-netherite:     #4a3728;
+
+  /* ── Typography ── */
+  --font-body:    'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:    'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   2rem;
+  --text-4xl:   2.5rem;
+  --text-5xl:   3.5rem;
+
+  /* ── Spacing ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ── Layout ── */
+  --max-width:     1200px;
+  --nav-height:    60px;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-sm: 4px;
+
+  /* ── Shadows ── */
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-glow:  0 0 20px rgba(255,107,53,0.3);
+  --shadow-hover: 0 4px 16px rgba(255,107,53,0.2);
+
+  /* ── Transitions ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}

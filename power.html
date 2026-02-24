@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Min-Max — ATMVB Guide</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/pages/power.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-icon">VB</span>
+      ATMVB Guide
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="mods.html" class="nav-link">Mods</a>
+      <a href="progression.html" class="nav-link">Progression</a>
+      <a href="power.html" class="nav-link active">Power</a>
+      <a href="resources.html" class="nav-link">Resources</a>
+      <a href="endgame.html" class="nav-link">Endgame</a>
+      <a href="tips.html" class="nav-link">Tips</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-overlay"></div>
+</nav>
+
+<main class="page-content">
+  <div class="container">
+
+    <div class="page-hero">
+      <h1>Power Generation Min-Max</h1>
+      <p class="subtitle">Every generator ranked &mdash; from your first Furnator to endgame reactors producing millions of FE/t</p>
+    </div>
+
+    <!-- The Lava Irony -->
+    <section class="section">
+      <div class="callout callout-irony">
+        <div class="callout-title">The Lava Irony</div>
+        <p>You're sitting atop 127 layers of lava, but all 5 lava/heat-based generators have their recipes <strong>removed</strong>:</p>
+        <ul style="list-style:disc; padding-left:1.5rem; margin-top:0.5rem;">
+          <li><strong>IC2 Geothermal Generator</strong> &mdash; <code>ic2:geothermal</code></li>
+          <li><strong>Thermal Magmatic Dynamo</strong> &mdash; <code>thermal:dynamo_magmatic</code></li>
+          <li><strong>Powah Magmators</strong> (all tiers) &mdash; <code>powah:crafting/magmator/*</code></li>
+          <li><strong>Powah Thermo Generators</strong> (all tiers) &mdash; <code>powah:crafting/thermo/*</code></li>
+          <li><strong>Mekanism Heat Generator</strong> &mdash; <code>mekanismgenerators:generator/heat</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Single-Block Generators Bar Chart -->
+    <section class="section">
+      <h2>Single-Block Generators by FE/t</h2>
+      <p class="text-muted mb-6">Maximum generation rate per single block. Powah generators shown at Nitro tier.</p>
+      <div id="chart-generators"></div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Powah Generator Tiers Table -->
+    <section class="section">
+      <h2>Powah Generator Tier Breakdown</h2>
+      <p class="text-muted mb-6">Generation rates (FE/t) for each Powah generator type across all 7 tiers.</p>
+
+      <div class="table-wrap">
+        <table class="data-table power-tier-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Reactor</th>
+              <th>Furnator</th>
+              <th>Solar Panel</th>
+              <th style="opacity:0.4">Magmator</th>
+              <th style="opacity:0.4">Thermo Gen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tier-starter">Starter</td>
+              <td>250</td><td>20</td><td>20</td>
+              <td style="opacity:0.3;text-decoration:line-through">20</td>
+              <td style="opacity:0.3;text-decoration:line-through">20</td>
+            </tr>
+            <tr>
+              <td class="tier-basic">Basic</td>
+              <td>1,000</td><td>80</td><td>60</td>
+              <td style="opacity:0.3;text-decoration:line-through">80</td>
+              <td style="opacity:0.3;text-decoration:line-through">60</td>
+            </tr>
+            <tr>
+              <td class="tier-hardened">Hardened</td>
+              <td>2,500</td><td>200</td><td>100</td>
+              <td style="opacity:0.3;text-decoration:line-through">200</td>
+              <td style="opacity:0.3;text-decoration:line-through">100</td>
+            </tr>
+            <tr>
+              <td class="tier-blazing">Blazing</td>
+              <td>10,000</td><td>800</td><td>200</td>
+              <td style="opacity:0.3;text-decoration:line-through">800</td>
+              <td style="opacity:0.3;text-decoration:line-through">200</td>
+            </tr>
+            <tr>
+              <td class="tier-niotic">Niotic</td>
+              <td>25,000</td><td>2,000</td><td>400</td>
+              <td style="opacity:0.3;text-decoration:line-through">2,000</td>
+              <td style="opacity:0.3;text-decoration:line-through">400</td>
+            </tr>
+            <tr>
+              <td class="tier-spirited">Spirited</td>
+              <td>100,000</td><td>8,000</td><td>800</td>
+              <td style="opacity:0.3;text-decoration:line-through">8,000</td>
+              <td style="opacity:0.3;text-decoration:line-through">800</td>
+            </tr>
+            <tr>
+              <td class="tier-nitro"><strong>Nitro</strong></td>
+              <td><strong>500,000</strong></td><td><strong>40,000</strong></td><td><strong>2,000</strong></td>
+              <td style="opacity:0.3;text-decoration:line-through">40,000</td>
+              <td style="opacity:0.3;text-decoration:line-through">2,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Multi-Block Comparison -->
+    <section class="section">
+      <h2>Multi-Block Power Plants</h2>
+      <p class="text-muted mb-6">For truly massive power demands, these multi-block structures scale far beyond single generators.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Generator</th>
+              <th>Type</th>
+              <th>Max FE/t</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bigger Reactors</strong></td>
+              <td>Fission / Turbine</td>
+              <td class="font-mono">Millions+</td>
+              <td>Up to 128&times;128&times;192 blocks. Scales with fuel rods and coolant layout.</td>
+            </tr>
+            <tr>
+              <td><strong>Mekanism Fusion Reactor</strong></td>
+              <td>D-T Fusion</td>
+              <td class="font-mono">Millions+</td>
+              <td>Requires Hohlraum + D-T fuel. Complex but extremely powerful.</td>
+            </tr>
+            <tr>
+              <td><strong>IC2 Nuclear Reactor</strong></td>
+              <td>Nuclear Fission</td>
+              <td class="font-mono">Variable</td>
+              <td>20x EU multiplier from config. Quad uranium rods for max output.</td>
+            </tr>
+            <tr>
+              <td><strong>Immersive Engineering Diesel</strong></td>
+              <td>Biodiesel / Diesel</td>
+              <td class="font-mono">~4,096</td>
+              <td>Steady output, good mid-game. Requires bio/diesel fuel production.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- AE2 & PneumaticCraft Insights -->
+    <section class="section">
+      <div class="grid grid-2">
+        <div class="callout callout-info">
+          <div class="callout-title">AE2 Power Ratio: 0.5</div>
+          <p>Applied Energistics 2 is configured with a ForgeEnergy ratio of <strong>0.5</strong>. This means 1 FE = 0.5 AE, or equivalently <strong>2 FE = 1 AE</strong>.</p>
+          <p>Your AE2 network costs <strong>half the power</strong> you'd expect from default configs. Factor this into your power budget!</p>
+          <p class="text-sm text-muted">Vibration Chamber: 4&ndash;40 AE/t. Wireless terminal battery: 1.6M AE.</p>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">PneumaticCraft Speed Upgrades</div>
+          <p>Speed upgrades use exponential scaling with <strong>diminishing returns</strong>:</p>
+          <p class="font-mono text-sm">Speed: 1.5<sup>n</sup> | Cost: 1.65<sup>n</sup></p>
+          <div class="table-wrap mt-4">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Speed</th><th>Cost</th><th>Efficiency</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1.50x</td><td>1.65x</td><td>91%</td></tr>
+                <tr><td>2</td><td>2.25x</td><td>2.72x</td><td>83%</td></tr>
+                <tr><td>3</td><td>3.38x</td><td>4.49x</td><td>75%</td></tr>
+                <tr><td>5</td><td>7.59x</td><td>12.23x</td><td>62%</td></tr>
+                <tr><td>10</td><td>57.67x</td><td>149.52x</td><td>39%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-muted mt-4">Sweet spot: 3&ndash;5 upgrades. Beyond that, fuel costs skyrocket.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="lava-divider"></div>
+
+    <!-- Power Timeline -->
+    <section class="section">
+      <h2>Power Progression Timeline</h2>
+      <p class="text-muted mb-6">When to build what, from early game to endgame.</p>
+
+      <div class="power-timeline">
+        <div class="power-era">
+          <div class="power-era-title">Early Game</div>
+          <div class="power-era-range">20 &mdash; 200 FE/t</div>
+          <ul>
+            <li>Powah Starter Furnator (20 FE/t)</li>
+            <li>Powah Basic Furnator (80 FE/t)</li>
+            <li>Powah Hardened Furnator (200 FE/t)</li>
+            <li>Solar panels for passive income</li>
+            <li>Generator Galore options</li>
+          </ul>
+        </div>
+        <div class="power-era">
+          <div class="power-era-title">Mid Game</div>
+          <div class="power-era-range">800 &mdash; 25K FE/t</div>
+          <ul>
+            <li>Powah Blazing Reactor (10K FE/t)</li>
+            <li>Bigger Reactors (small)</li>
+            <li>IE Diesel Generator (~4K FE/t)</li>
+            <li>IC2 Nuclear Reactor</li>
+            <li>Mekanism Gas-Burning Generator</li>
+          </ul>
+        </div>
+        <div class="power-era">
+          <div class="power-era-title">Late Game</div>
+          <div class="power-era-range">100K &mdash; 500K FE/t</div>
+          <ul>
+            <li>Powah Spirited Reactor (100K FE/t)</li>
+            <li>Powah Nitro Reactor (500K FE/t)</li>
+            <li>Bigger Reactors (large)</li>
+            <li>Mekanism Fusion Reactor</li>
+          </ul>
+        </div>
+        <div class="power-era">
+          <div class="power-era-title">Endgame</div>
+          <div class="power-era-range">Millions+ FE/t</div>
+          <ul>
+            <li>Max-size Bigger Reactors</li>
+            <li>Multiple Nitro Reactors</li>
+            <li>Alloy crafting needs 1B FE per ingot</li>
+            <li>ATM Star alloy blocks: 8.1B FE each</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Powah Devices Reference -->
+    <section class="section">
+      <h2>Powah Energy Storage &amp; Transfer</h2>
+      <p class="text-muted mb-6">Battery capacity and cable transfer rates for planning your power infrastructure.</p>
+
+      <div class="grid grid-2">
+        <div>
+          <h4>Battery / Energy Cell Capacity</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Tier</th><th>Capacity</th><th>Transfer</th></tr></thead>
+              <tbody>
+                <tr><td class="tier-starter">Starter</td><td class="font-mono">1M</td><td class="font-mono">1K/t</td></tr>
+                <tr><td class="tier-basic">Basic</td><td class="font-mono">4M</td><td class="font-mono">4K/t</td></tr>
+                <tr><td class="tier-hardened">Hardened</td><td class="font-mono">10M</td><td class="font-mono">10K/t</td></tr>
+                <tr><td class="tier-blazing">Blazing</td><td class="font-mono">40M</td><td class="font-mono">40K/t</td></tr>
+                <tr><td class="tier-niotic">Niotic</td><td class="font-mono">100M</td><td class="font-mono">100K/t</td></tr>
+                <tr><td class="tier-spirited">Spirited</td><td class="font-mono">400M</td><td class="font-mono">400K/t</td></tr>
+                <tr><td class="tier-nitro"><strong>Nitro</strong></td><td class="font-mono"><strong>2B</strong></td><td class="font-mono"><strong>2M/t</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4>Cable Transfer Rates</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Tier</th><th>Transfer (FE/t)</th></tr></thead>
+              <tbody>
+                <tr><td class="tier-starter">Starter</td><td class="font-mono">500</td></tr>
+                <tr><td class="tier-basic">Basic</td><td class="font-mono">2,000</td></tr>
+                <tr><td class="tier-hardened">Hardened</td><td class="font-mono">5,000</td></tr>
+                <tr><td class="tier-blazing">Blazing</td><td class="font-mono">20,000</td></tr>
+                <tr><td class="tier-niotic">Niotic</td><td class="font-mono">50,000</td></tr>
+                <tr><td class="tier-spirited">Spirited</td><td class="font-mono">200,000</td></tr>
+                <tr><td class="tier-nitro"><strong>Nitro</strong></td><td class="font-mono"><strong>1,000,000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-tip mt-4">
+            <div class="callout-title">Tip</div>
+            <p class="text-sm">Use Flux Networks for wireless power transfer. No cables needed, unlimited range within the same dimension.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ATMVB Infographic &mdash; Power data from <code>powah.json5</code> and <code>lavapower.js</code></p>
+  </div>
+</footer>
+
+<script src="js/navigation.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  // Render single-block generator bar chart
+  renderBarChart('chart-generators', [
+    { label: 'Powah Nitro Reactor',    value: 500000 },
+    { label: 'Powah Spirited Reactor',  value: 100000 },
+    { label: 'Powah Nitro Furnator',    value: 40000, cssClass: 'alt' },
+    { label: 'Powah Niotic Reactor',    value: 25000 },
+    { label: 'Powah Blazing Reactor',   value: 10000 },
+    { label: 'Powah Spirited Furnator', value: 8000, cssClass: 'alt' },
+    { label: 'IE Diesel Generator',     value: 4096, cssClass: 'green' },
+    { label: 'Powah Nitro Solar',       value: 2000, cssClass: 'alt' },
+    { label: 'Powah Niotic Furnator',   value: 2000, cssClass: 'alt' },
+    { label: 'Powah Blazing Furnator',  value: 800, cssClass: 'alt' },
+    { label: 'Powah Starter Reactor',   value: 250 },
+    { label: 'Powah Hardened Furnator', value: 200, cssClass: 'alt' },
+    { label: 'Powah Basic Furnator',    value: 80, cssClass: 'alt' },
+    { label: 'Powah Starter Furnator',  value: 20, cssClass: 'alt' }
+  ], { suffix: ' FE/t' });
+</script>
+
+</body>
+</html>

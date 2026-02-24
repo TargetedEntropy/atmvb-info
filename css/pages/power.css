@@ -1,0 +1,57 @@
+/* ============================================
+   ATMVB Infographic — Power Page
+   ============================================ */
+
+.power-tier-table th,
+.power-tier-table td {
+  text-align: center;
+  white-space: nowrap;
+}
+.power-tier-table td:first-child,
+.power-tier-table th:first-child {
+  text-align: left;
+}
+
+.tier-starter  { color: #95a5a6; }
+.tier-basic    { color: #3498db; }
+.tier-hardened { color: #e67e22; }
+.tier-blazing  { color: #e74c3c; }
+.tier-niotic   { color: #00d4ff; }
+.tier-spirited { color: #9b59b6; }
+.tier-nitro    { color: #ffd700; }
+
+.power-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+}
+.power-era {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--border-radius);
+  padding: var(--space-5);
+  flex: 1;
+  min-width: 220px;
+  max-width: 350px;
+}
+.power-era-title {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+.power-era-range {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-lava);
+  margin-bottom: var(--space-3);
+}
+.power-era ul {
+  list-style: disc;
+  padding-left: var(--space-5);
+}
+.power-era li {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
